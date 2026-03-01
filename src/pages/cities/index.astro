@@ -1,0 +1,37 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import Hero from '../../components/Hero.astro';
+import CityCard from '../../components/CityCard.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CTABanner from '../../components/CTABanner.astro';
+import { CITIES } from '../../consts';
+---
+
+<PageLayout
+  title="Vending Machine Moving Service Areas in Florida | VendingMovers"
+  description="VendingMovers serves all major Florida cities including Miami, Orlando, Tampa, Jacksonville, Fort Lauderdale, St. Petersburg, and West Palm Beach."
+>
+  <Hero
+    heading="Florida Service Areas"
+    subheading="Professional vending machine moving in every major Florida city."
+  />
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <Breadcrumbs items={[
+      { label: 'Home', href: '/' },
+      { label: 'Service Areas', href: '/cities' },
+    ]} />
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {CITIES.map((city) => (
+        <CityCard
+          name={city.name}
+          slug={city.slug}
+          description={`Licensed and insured vending machine movers serving ${city.name} and surrounding communities.`}
+        />
+      ))}
+    </div>
+  </div>
+
+  <CTABanner />
+</PageLayout>

@@ -1,0 +1,71 @@
+---
+import { getCollection, render } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+import Hero from '../../components/Hero.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import FAQAccordion from '../../components/FAQAccordion.astro';
+import CTABanner from '../../components/CTABanner.astro';
+import InternalLinks from '../../components/InternalLinks.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import LocalBusinessSchema from '../../components/seo/LocalBusinessSchema.astro';
+import FAQSchema from '../../components/seo/FAQSchema.astro';
+
+export async function getStaticPaths() {
+  const cities = await getCollection('cities');
+  return cities.map((city) => ({
+    params: { slug: city.id },
+    props: { city },
+  }));
+}
+
+const { city } = Astro.props;
+const { Content } = await render(city);
+const { name, metaTitle, metaDescription, heroHeading, heroSubheading, neighborhoods, geo, faqs } = city.data;
+---
+
+<PageLayout title={metaTitle} description={metaDescription}>
+  <LocalBusinessSchema city={name} geo={geo} slot="structured-data" />
+  <FAQSchema faqs={faqs} slot="structured-data" />
+
+  <Hero heading={heroHeading} subheading={heroSubheading} />
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <Breadcrumbs items={[
+      { label: 'Home', href: '/' },
+      { label: 'Service Areas', href: '/cities' },
+      { label: `${name}, FL`, href: `/cities/${city.id}` },
+    ]} />
+
+    <div class="prose prose-lg max-w-none mb-12">
+      <Content />
+    </div>
+
+    <!-- Neighborhoods -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-6">Neighborhoods We Serve in {name}</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+        {neighborhoods.map((n: string) => (
+          <div class="bg-navy-50 rounded-lg py-2 px-4 text-sm text-navy-700 font-medium text-center">
+            {n}
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- FAQs -->
+    <section class="mb-12">
+      <h2 class="text-2xl font-bold mb-6">Frequently Asked Questions — {name}</h2>
+      <FAQAccordion faqs={faqs} />
+    </section>
+
+    <!-- Quote Form -->
+    <section class="bg-gray-50 rounded-xl p-8 mb-12">
+      <h2 class="text-2xl font-bold mb-6 text-center">Get a Free Quote in {name}</h2>
+      <ContactForm />
+    </section>
+
+    <InternalLinks currentSlug={city.id} />
+  </div>
+
+  <CTABanner />
+</PageLayout>

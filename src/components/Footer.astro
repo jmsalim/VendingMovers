@@ -1,0 +1,65 @@
+---
+import { SITE_NAME, PHONE, PHONE_HREF, EMAIL, CITIES, SERVICES } from '../consts';
+---
+
+<footer class="bg-navy-800 text-gray-300 mt-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <!-- Company -->
+      <div>
+        <h3 class="text-white text-lg font-bold mb-4">🚚 {SITE_NAME}</h3>
+        <p class="text-sm leading-relaxed mb-4">
+          Florida's trusted vending machine movers. Professional, insured, and ready to relocate your machines safely.
+        </p>
+        <p class="text-sm">
+          <a href={PHONE_HREF} class="text-amber-400 hover:text-amber-300 no-underline">{PHONE}</a>
+        </p>
+        <p class="text-sm">
+          <a href={`mailto:${EMAIL}`} class="text-amber-400 hover:text-amber-300 no-underline">{EMAIL}</a>
+        </p>
+      </div>
+
+      <!-- Services -->
+      <div>
+        <h4 class="text-white font-semibold mb-4">Services</h4>
+        <ul class="space-y-2 text-sm">
+          {SERVICES.map((s) => (
+            <li>
+              <a href="/services" class="text-gray-300 hover:text-amber-400 no-underline">{s.title}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Service Areas -->
+      <div>
+        <h4 class="text-white font-semibold mb-4">Service Areas</h4>
+        <ul class="space-y-2 text-sm">
+          {CITIES.map((c) => (
+            <li>
+              <a href={`/cities/${c.slug}`} class="text-gray-300 hover:text-amber-400 no-underline">
+                {c.name}, FL
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h4 class="text-white font-semibold mb-4">Quick Links</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="/" class="text-gray-300 hover:text-amber-400 no-underline">Home</a></li>
+          <li><a href="/about" class="text-gray-300 hover:text-amber-400 no-underline">About Us</a></li>
+          <li><a href="/faq" class="text-gray-300 hover:text-amber-400 no-underline">FAQ</a></li>
+          <li><a href="/blog" class="text-gray-300 hover:text-amber-400 no-underline">Blog</a></li>
+          <li><a href="/contact" class="text-gray-300 hover:text-amber-400 no-underline">Get a Quote</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-navy-700 mt-10 pt-6 text-center text-sm text-gray-400">
+      <p>&copy; {new Date().getFullYear()} {SITE_NAME}. All rights reserved. Licensed & Insured in Florida.</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,71 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import Hero from '../components/Hero.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CTABanner from '../components/CTABanner.astro';
+import ServiceSchema from '../components/seo/ServiceSchema.astro';
+import { SERVICES } from '../consts';
+---
+
+<PageLayout
+  title="Vending Machine Moving Services in Florida | VendingMovers"
+  description="Professional vending machine moving, transport, installation, and storage services across Florida. Licensed and insured specialists."
+>
+  {SERVICES.map((s) => (
+    <ServiceSchema name={s.title} description={s.description} slot="structured-data" />
+  ))}
+
+  <Hero
+    heading="Vending Machine Moving Services"
+    subheading="Comprehensive vending machine relocation solutions across Florida."
+  />
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <Breadcrumbs items={[
+      { label: 'Home', href: '/' },
+      { label: 'Services', href: '/services' },
+    ]} />
+
+    <div class="space-y-12">
+      {SERVICES.map((service) => (
+        <section class="border-b border-gray-200 pb-10 last:border-b-0">
+          <div class="flex items-start gap-4">
+            <span class="text-4xl">{service.icon}</span>
+            <div>
+              <h2 class="text-2xl font-bold mb-3">{service.title}</h2>
+              <p class="text-gray-600 text-lg mb-4">{service.description}</p>
+            </div>
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <!-- Detailed content -->
+    <div class="prose prose-lg max-w-none mt-12">
+      <h2>What Sets Our Service Apart</h2>
+      <p>
+        Vending machines are not ordinary cargo. Weighing between 400 and 900 pounds, they contain refrigeration compressors, electronic payment systems, and glass panels that require careful handling. Our team uses specialized equipment and techniques developed specifically for vending machine transport.
+      </p>
+
+      <h3>Our Moving Process</h3>
+      <ol>
+        <li><strong>Assessment</strong> — We evaluate your machine type, weight, current location, and destination to plan the safest route and method.</li>
+        <li><strong>Preparation</strong> — We secure all internal components, protect glass surfaces, and disconnect power safely.</li>
+        <li><strong>Transport</strong> — Using heavy-duty dollies and lift gates, we move your machine onto our climate-controlled truck.</li>
+        <li><strong>Delivery & Setup</strong> — We place your machine at the new location, level it, reconnect power, and verify it's operating properly.</li>
+      </ol>
+
+      <h3>Equipment We Handle</h3>
+      <ul>
+        <li>Snack vending machines</li>
+        <li>Cold beverage machines</li>
+        <li>Combo snack and drink machines</li>
+        <li>Coffee and hot beverage machines</li>
+        <li>Ice vending machines</li>
+        <li>Specialty and custom vending units</li>
+      </ul>
+    </div>
+  </div>
+
+  <CTABanner />
+</PageLayout>

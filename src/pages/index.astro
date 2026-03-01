@@ -1,0 +1,99 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import Hero from '../components/Hero.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import CityCard from '../components/CityCard.astro';
+import CTABanner from '../components/CTABanner.astro';
+import FAQAccordion from '../components/FAQAccordion.astro';
+import FAQSchema from '../components/seo/FAQSchema.astro';
+import LocalBusinessSchema from '../components/seo/LocalBusinessSchema.astro';
+import { SERVICES, CITIES } from '../consts';
+
+const homeFaqs = [
+  { question: 'What types of vending machines do you move?', answer: 'We move all types including snack machines, beverage machines, combo machines, coffee machines, ice machines, and specialty vending units. Our equipment handles machines up to 1,000 lbs.' },
+  { question: 'Are you licensed and insured?', answer: 'Yes, VendingMovers is fully licensed and insured in the state of Florida. We carry comprehensive liability and cargo insurance to protect your equipment during every move.' },
+  { question: 'How quickly can you schedule a move?', answer: 'We offer flexible scheduling including same-week availability for most Florida cities. Emergency and next-day moves may be available depending on your location. Contact us for availability.' },
+];
+---
+
+<PageLayout
+  title="VendingMovers — Professional Vending Machine Moving in Florida"
+  description="Florida's trusted vending machine movers. Licensed & insured professionals specializing in safe vending machine transport, installation, and storage across all major FL cities."
+>
+  <LocalBusinessSchema slot="structured-data" />
+  <FAQSchema faqs={homeFaqs} slot="structured-data" />
+
+  <Hero
+    heading="Florida's Trusted Vending Machine Movers"
+    subheading="Professional, insured vending machine moving and transport services across Florida. We handle the heavy lifting so you don't have to."
+  />
+
+  <!-- Services Section -->
+  <section class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-bold text-center mb-4">Our Services</h2>
+      <p class="text-gray-600 text-center max-w-2xl mx-auto mb-10">From local moves to long-distance transport, we handle every aspect of vending machine relocation.</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {SERVICES.map((service) => (
+          <ServiceCard title={service.title} description={service.description} icon={service.icon} />
+        ))}
+      </div>
+      <div class="text-center mt-8">
+        <a href="/services" class="text-amber-600 font-semibold hover:text-amber-700 no-underline">View all services →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cities Section -->
+  <section class="py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-bold text-center mb-4">Service Areas Across Florida</h2>
+      <p class="text-gray-600 text-center max-w-2xl mx-auto mb-10">We provide vending machine moving services in all major Florida cities.</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {CITIES.map((city) => (
+          <CityCard name={city.name} slug={city.slug} description={`Professional vending machine movers serving ${city.name} and surrounding areas.`} />
+        ))}
+      </div>
+      <div class="text-center mt-8">
+        <a href="/cities" class="text-amber-600 font-semibold hover:text-amber-700 no-underline">View all service areas →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-bold text-center mb-10">Why Choose VendingMovers?</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="text-center">
+          <div class="text-4xl mb-4">🛡️</div>
+          <h3 class="text-xl font-bold mb-2">Fully Insured</h3>
+          <p class="text-gray-600">Comprehensive liability and cargo insurance protects your machines during every move.</p>
+        </div>
+        <div class="text-center">
+          <div class="text-4xl mb-4">⚡</div>
+          <h3 class="text-xl font-bold mb-2">Fast & Reliable</h3>
+          <p class="text-gray-600">Same-week scheduling available. We show up on time, every time.</p>
+        </div>
+        <div class="text-center">
+          <div class="text-4xl mb-4">🏆</div>
+          <h3 class="text-xl font-bold mb-2">Specialists</h3>
+          <p class="text-gray-600">We focus exclusively on vending machines. Our crew knows exactly how to handle your equipment.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Preview -->
+  <section class="py-16">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-bold text-center mb-10">Frequently Asked Questions</h2>
+      <FAQAccordion faqs={homeFaqs} />
+      <div class="text-center mt-8">
+        <a href="/faq" class="text-amber-600 font-semibold hover:text-amber-700 no-underline">View all FAQs →</a>
+      </div>
+    </div>
+  </section>
+
+  <CTABanner />
+</PageLayout>

@@ -1,0 +1,26 @@
+---
+import { PHONE, PHONE_HREF } from '../consts';
+---
+
+<section class="bg-amber-500 py-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+    <div>
+      <p class="text-xl font-bold text-white">Ready to Move Your Vending Machine?</p>
+      <p class="text-amber-100">Get a free, no-obligation quote today.</p>
+    </div>
+    <div class="flex flex-col sm:flex-row gap-3">
+      <a
+        href="/contact"
+        class="inline-flex items-center justify-center bg-navy-800 hover:bg-navy-900 text-white font-semibold px-6 py-3 rounded-lg no-underline transition-colors"
+      >
+        Request a Quote
+      </a>
+      <a
+        href={PHONE_HREF}
+        class="inline-flex items-center justify-center bg-white hover:bg-gray-100 text-navy-800 font-semibold px-6 py-3 rounded-lg no-underline transition-colors"
+      >
+        📞 {PHONE}
+      </a>
+    </div>
+  </div>
+</section>

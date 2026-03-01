@@ -1,0 +1,29 @@
+---
+import { SITE_NAME, SITE_URL } from '../../consts';
+
+interface Props {
+  name: string;
+  description: string;
+  areaServed?: string;
+}
+
+const { name, description, areaServed = 'Florida' } = Astro.props;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  serviceType: name,
+  provider: {
+    '@type': 'MovingCompany',
+    name: SITE_NAME,
+    url: SITE_URL,
+  },
+  description,
+  areaServed: {
+    '@type': 'State',
+    name: areaServed,
+  },
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

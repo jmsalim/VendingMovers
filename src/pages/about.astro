@@ -1,0 +1,56 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import Hero from '../components/Hero.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CTABanner from '../components/CTABanner.astro';
+---
+
+<PageLayout
+  title="About VendingMovers — Florida's Vending Machine Moving Experts"
+  description="Learn about VendingMovers, Florida's trusted vending machine moving company. Fully licensed, insured, and dedicated to safe vending machine transport."
+>
+  <Hero
+    heading="About VendingMovers"
+    subheading="Florida's dedicated vending machine moving specialists."
+    showCTAs={false}
+  />
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <Breadcrumbs items={[
+      { label: 'Home', href: '/' },
+      { label: 'About', href: '/about' },
+    ]} />
+
+    <div class="prose prose-lg max-w-none">
+      <h2>Our Story</h2>
+      <p>
+        VendingMovers was founded with a simple mission: to provide Florida's vending machine operators with a reliable, specialized moving service they can trust. After years of watching general movers struggle with the unique challenges of vending machine transport — the weight, the fragile components, the precise leveling requirements — we knew there had to be a better way.
+      </p>
+      <p>
+        Today, we're Florida's go-to vending machine moving company, serving operators across Miami, Orlando, Tampa, Jacksonville, Fort Lauderdale, St. Petersburg, and West Palm Beach. Our team handles hundreds of vending machine moves every year, from single-unit local relocations to multi-machine fleet deployments across the state.
+      </p>
+
+      <h2>Why We're Different</h2>
+      <p>
+        Unlike general moving companies, we focus exclusively on vending machines. This specialization means:
+      </p>
+      <ul>
+        <li><strong>Purpose-built equipment</strong> — Our trucks and dollies are specifically designed for vending machines up to 1,000 lbs.</li>
+        <li><strong>Trained crews</strong> — Every team member is trained in proper vending machine handling, including securing compressor units, protecting glass fronts, and ensuring safe transport.</li>
+        <li><strong>Industry knowledge</strong> — We understand placement requirements, ADA compliance, electrical needs, and lease considerations for vending locations.</li>
+      </ul>
+
+      <h2>Licensed & Insured</h2>
+      <p>
+        We carry comprehensive general liability and cargo insurance, so your equipment is fully protected from pickup to delivery. We're licensed to operate throughout the state of Florida and maintain an excellent safety record.
+      </p>
+
+      <h2>Our Commitment</h2>
+      <p>
+        Every vending machine we move represents a business owner's livelihood. We treat your machines with the same care we'd give our own — because your success is our success. From the moment you request a quote to the final placement of your machine, we're committed to making your move seamless.
+      </p>
+    </div>
+  </div>
+
+  <CTABanner />
+</PageLayout>

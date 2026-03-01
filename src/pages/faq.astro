@@ -1,0 +1,47 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import Hero from '../components/Hero.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import FAQAccordion from '../components/FAQAccordion.astro';
+import CTABanner from '../components/CTABanner.astro';
+import FAQSchema from '../components/seo/FAQSchema.astro';
+
+const faqs = [
+  { question: 'How much does it cost to move a vending machine?', answer: 'Costs vary based on distance, machine type, and accessibility. Local moves typically range from $150–$400, while long-distance moves may cost $500–$1,500+. Contact us for a free, no-obligation quote.' },
+  { question: 'What types of vending machines do you move?', answer: 'We handle all types: snack machines, beverage/soda machines, combo machines, coffee machines, ice machines, and specialty units. Our equipment can handle machines weighing up to 1,000 lbs.' },
+  { question: 'Are you licensed and insured?', answer: 'Yes. VendingMovers is fully licensed and carries comprehensive general liability and cargo insurance throughout Florida. Your machines are protected from pickup to delivery.' },
+  { question: 'How far in advance should I schedule a move?', answer: 'We recommend scheduling at least 3–5 business days in advance, though same-week availability is often possible. For large-scale moves or fleet relocations, 1–2 weeks notice is ideal.' },
+  { question: 'Do you disconnect and reconnect the machines?', answer: 'Yes. Our team safely disconnects power before transport and reconnects at the new location. We also level the machine and verify it is operating properly after placement.' },
+  { question: 'Can you move a vending machine up or down stairs?', answer: 'Yes, we have stair-climbing equipment designed for heavy loads. Stair moves may incur an additional fee depending on the number of flights and machine weight.' },
+  { question: 'What cities in Florida do you serve?', answer: 'We serve all major Florida cities including Miami, Orlando, Tampa, Jacksonville, Fort Lauderdale, St. Petersburg, and West Palm Beach, plus surrounding areas.' },
+  { question: 'Do I need to empty the vending machine before the move?', answer: 'We recommend removing all products and cash before the move. This reduces weight, prevents damage to products, and avoids potential loss. We can assist with this if needed.' },
+  { question: 'How long does a typical move take?', answer: 'A local move usually takes 1–3 hours from pickup to placement. Long-distance moves depend on the distance but are typically completed within the same day or next business day.' },
+  { question: 'Do you offer storage for vending machines?', answer: 'Yes, we provide secure, climate-controlled storage for vending machines between moves or during renovations. Contact us for storage rates and availability.' },
+  { question: 'What payment methods do you accept?', answer: 'We accept credit cards, debit cards, checks, and bank transfers. Payment is due upon completion of the move unless other arrangements are made in advance.' },
+  { question: 'Can you move multiple machines at once?', answer: 'Absolutely. We offer fleet relocation services and can move multiple machines in a single trip for better pricing. Contact us for a bulk move quote.' },
+];
+---
+
+<PageLayout
+  title="FAQ — Vending Machine Moving Questions | VendingMovers"
+  description="Answers to common questions about vending machine moving costs, scheduling, insurance, and services in Florida."
+>
+  <FAQSchema faqs={faqs} slot="structured-data" />
+
+  <Hero
+    heading="Frequently Asked Questions"
+    subheading="Everything you need to know about our vending machine moving services."
+    showCTAs={false}
+  />
+
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <Breadcrumbs items={[
+      { label: 'Home', href: '/' },
+      { label: 'FAQ', href: '/faq' },
+    ]} />
+
+    <FAQAccordion faqs={faqs} />
+  </div>
+
+  <CTABanner />
+</PageLayout>

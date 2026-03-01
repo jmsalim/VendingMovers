@@ -1,0 +1,46 @@
+---
+import { SITE_NAME, SITE_URL, PHONE, EMAIL } from '../../consts';
+
+interface Props {
+  city?: string;
+  state?: string;
+  geo?: { lat: number; lng: number };
+}
+
+const { city, state = 'FL', geo } = Astro.props;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'MovingCompany',
+  name: city ? `${SITE_NAME} - ${city}` : SITE_NAME,
+  url: SITE_URL,
+  telephone: PHONE,
+  email: EMAIL,
+  description: 'Professional vending machine moving and transport services across Florida.',
+  areaServed: city
+    ? { '@type': 'City', name: city, containedInPlace: { '@type': 'State', name: 'Florida' } }
+    : { '@type': 'State', name: 'Florida' },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: city || 'Miami',
+    addressRegion: state,
+    addressCountry: 'US',
+  },
+  ...(geo && {
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: geo.lat,
+      longitude: geo.lng,
+    },
+  }),
+  priceRange: '$$',
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+    opens: '07:00',
+    closes: '19:00',
+  },
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />
